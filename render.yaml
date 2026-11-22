@@ -1,0 +1,31 @@
+# Déploiement sur Render (Blueprint).
+# Render > New > Blueprint > choisir le dépôt midyk-dev-site.
+# Les valeurs marquées sync: false sont demandées à la création, jamais écrites ici.
+
+services:
+  - type: web
+    name: midyk-dev-site
+    runtime: node
+    # starter : le site reste toujours allumé et l'envoi Gmail fonctionne.
+    # free : le site s'endort après 15 min sans visite (réveil d'environ 1 min) et l'envoi par e-mail est bloqué.
+    plan: starter
+    # Francfort : le plus proche de la France et du Sénégal
+    region: frankfurt
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: GMAIL_UTILISATEUR
+        sync: false
+      - key: GMAIL_MOT_DE_PASSE_APPLICATION
+        sync: false
+      - key: DEVIS_DESTINATAIRE
+        sync: false
+      - key: NEXT_PUBLIC_URL_SITE
+        sync: false
