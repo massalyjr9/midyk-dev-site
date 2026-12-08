@@ -167,6 +167,46 @@ export function VueFiche({ cle, className }: { cle: CleService; className?: stri
   );
 }
 
+/* Accueil immersif : le téléphone du hero affiche le showreel et fait un tour au défilement */
+
+function SceneTelephoneHero({ video, tour }: { video: HTMLVideoElement | null; tour: React.MutableRefObject<number> }) {
+  const groupe = useRef<THREE.Group>(null);
+  const ecran = useTextureVideo(video);
+  useFrame((state) => {
+    const g = groupe.current;
+    if (!g) return;
+    g.rotation.y = THREE.MathUtils.lerp(g.rotation.y, -0.35 + tour.current * Math.PI * 2 + state.pointer.x * 0.4, 0.08);
+    g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, -state.pointer.y * 0.2, 0.06);
+    g.rotation.z = -0.06;
+    g.position.y = Math.sin(state.clock.elapsedTime * 1.2) * 0.05;
+  });
+  return (
+    <>
+      <PerspectiveCamera makeDefault fov={30} position={[0, 0, 4.3]} />
+      <Eclairage />
+      <group ref={groupe}>
+        <Telephone ecran={ecran} />
+      </group>
+    </>
+  );
+}
+
+export function VueTelephoneHero({
+  video,
+  tour,
+  className,
+}: {
+  video: HTMLVideoElement | null;
+  tour: React.MutableRefObject<number>;
+  className?: string;
+}) {
+  return (
+    <View className={className}>
+      <SceneTelephoneHero video={video} tour={tour} />
+    </View>
+  );
+}
+
 /* Un site qui travaille pour toi : téléphone qui montre le parcours de réservation */
 
 const ROTATIONS_ETAPES = [-0.35, 0.25, -0.2, 0.3];

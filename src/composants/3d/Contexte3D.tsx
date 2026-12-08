@@ -12,6 +12,7 @@ const Toile = dynamic(() => import("./vues").then((m) => m.Toile), { ssr: false 
 
 export const VueCarrousel = dynamic(() => import("./vues").then((m) => m.VueCarrousel), { ssr: false });
 export const VueFiche = dynamic(() => import("./vues").then((m) => m.VueFiche), { ssr: false });
+export const VueTelephoneHero = dynamic(() => import("./vues").then((m) => m.VueTelephoneHero), { ssr: false });
 export const VueReservation = dynamic(() => import("./vues").then((m) => m.VueReservation), { ssr: false });
 
 const Actif3D = createContext(false);
