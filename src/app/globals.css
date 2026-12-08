@@ -2039,3 +2039,505 @@ html[data-trois="oui"] .repli-3d {
     bottom: 160px;
   }
 }
+
+/* ============================================================
+   Accueil immersif : alternance sombre (fond liquide WebGL) et crème.
+   Tout est limité à .immersif, les autres pages ne changent pas.
+   ============================================================ */
+
+body:has(.immersif) {
+  background: #0d0608;
+}
+
+body:has(.immersif) main {
+  padding-top: 0;
+}
+
+/* En-tête en pilule de verre sombre, lisible sur les deux fonds */
+body:has(.immersif) .entete {
+  top: 12px;
+  left: 50%;
+  right: auto;
+  width: min(1100px, calc(100% - 24px));
+  transform: translateX(-50%);
+  border-radius: 999px;
+  border: 1px solid rgba(244, 239, 230, 0.14);
+  background: rgba(13, 6, 8, 0.72);
+  color: var(--creme);
+}
+
+body:has(.immersif) .entete .conteneur {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+body:has(.immersif) .nav-principale a {
+  color: rgba(244, 239, 230, 0.8);
+}
+
+body:has(.immersif) .nav-principale a:hover {
+  color: var(--jaune);
+}
+
+.immersif {
+  position: relative;
+  color: var(--creme);
+}
+
+.immersif .accent {
+  color: var(--jaune);
+}
+
+.im-fond {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.immersif > section,
+.immersif > div {
+  position: relative;
+  z-index: 1;
+}
+
+.immersif .surtitre {
+  color: var(--jaune);
+}
+
+.immersif .chapeau {
+  color: rgba(244, 239, 230, 0.7);
+}
+
+.immersif h2 {
+  font-size: clamp(2.4rem, 5.6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  max-width: 15ch;
+}
+
+/* Sections crème, qui recouvrent le fond sombre avec des coins arrondis */
+.im-clair {
+  background: var(--creme);
+  color: var(--encre);
+  border-radius: 44px 44px 0 0;
+  margin-top: -44px;
+}
+
+.im-clair + .section-bordeaux {
+  margin-top: 0;
+}
+
+.im-clair .surtitre,
+.im-clair .accent {
+  color: var(--bordeaux);
+}
+
+.im-clair .chapeau {
+  color: var(--texte-2);
+}
+
+.im-section {
+  padding-top: 14vh;
+  padding-bottom: 14vh;
+}
+
+/* Tarifs : le fond liquide remplace la bande bordeaux */
+.immersif .section-bordeaux {
+  background: transparent;
+  padding-top: 14vh;
+  padding-bottom: calc(14vh + 44px);
+}
+
+/* Hero */
+.im-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: 120px 0 7vh;
+}
+
+.im-hero-texte {
+  position: relative;
+  z-index: 2;
+}
+
+.im-hero h1 {
+  font-size: clamp(3.4rem, 9.4vw, 10.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+  font-weight: 800;
+  margin: 0;
+}
+
+.im-ligne {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.im-ligne > span {
+  display: inline-block;
+}
+
+.im-hero-bas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4.5vh;
+}
+
+.im-hero-bas p {
+  max-width: 36ch;
+  margin: 0 auto 0 0;
+  color: rgba(244, 239, 230, 0.7);
+}
+
+.im-bouton-verre {
+  color: var(--creme);
+  border-color: rgba(244, 239, 230, 0.3);
+  background: rgba(244, 239, 230, 0.06);
+  backdrop-filter: blur(8px);
+}
+
+.im-hero-telephone {
+  position: absolute;
+  z-index: 1;
+  right: 4vw;
+  top: 50%;
+  width: min(40vw, 520px);
+  height: min(80vh, 760px);
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 759px) {
+  .im-hero-telephone {
+    right: 50%;
+    top: 84px;
+    width: 70vw;
+    height: 31svh;
+    transform: translateX(50%);
+  }
+  .im-hero-telephone .telephone-css {
+    width: calc(31svh * 9 / 18.5);
+  }
+  .im-hero-bas p {
+    font-size: 0.95rem;
+  }
+}
+
+/* Bande défilante */
+.im-bande {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 5vh 0 16vh;
+}
+
+.im-bande-piste {
+  display: inline-flex;
+  font-size: clamp(2.8rem, 8vw, 8rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  will-change: transform;
+}
+
+.im-bande-piste span {
+  padding-right: 0.4em;
+}
+
+.im-bande-piste span:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--creme);
+}
+
+/* Services : défilement horizontal */
+.im-services {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.im-services-piste {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 max(5vw, 20px);
+  will-change: transform;
+}
+
+.im-services-intro {
+  flex: 0 0 min(84vw, 480px);
+  padding-right: 3vw;
+}
+
+.im-carte {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 min(78vw, 360px);
+  aspect-ratio: 9 / 15;
+  max-height: 76vh;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #1a0b0f;
+  border: 1px solid rgba(244, 239, 230, 0.12);
+  transition: border-color 0.4s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.im-carte:hover {
+  border-color: var(--jaune);
+  transform: translateY(-8px);
+}
+
+.im-carte-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.im-carte:hover .im-carte-media {
+  transform: scale(1.06);
+}
+
+.im-carte::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(13, 6, 8, 0.35) 0%, transparent 30%, rgba(13, 6, 8, 0.92) 72%);
+}
+
+.im-carte-num {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: rgba(13, 6, 8, 0.6);
+  backdrop-filter: blur(8px);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+.im-carte-corps {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+}
+
+.im-carte h3 {
+  font-size: clamp(1.8rem, 2.6vw, 2.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 0;
+}
+
+.im-carte h3 a {
+  text-decoration: none;
+}
+
+.im-carte-corps > p {
+  margin: 10px 0 18px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: rgba(244, 239, 230, 0.8);
+}
+
+.im-carte-pied {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.im-carte-prix {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--jaune);
+}
+
+.im-carte-prix small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(244, 239, 230, 0.6);
+}
+
+.im-ajouter {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--creme);
+  color: var(--encre);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.im-ajouter[aria-pressed="true"] {
+  background: var(--jaune);
+}
+
+/* Texte révélé mot à mot */
+.im-texte-revele {
+  font-size: clamp(1.8rem, 4.2vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  max-width: 24ch;
+  margin: 0;
+}
+
+/* Réalisations */
+.im-projets {
+  list-style: none;
+  padding: 0;
+  margin: 8vh 0 0;
+  border-top: 1px solid var(--bord);
+}
+
+.im-projets li {
+  border-bottom: 1px solid var(--bord);
+}
+
+.im-projets a {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 4vh 0;
+  text-decoration: none;
+}
+
+.im-projet-nom {
+  flex: 1;
+  font-size: clamp(2.1rem, 5.6vw, 5.6rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s;
+}
+
+.im-projets li:hover .im-projet-nom {
+  transform: translateX(2vw);
+  color: var(--bordeaux);
+}
+
+.im-projet-info {
+  color: var(--texte-2);
+  font-size: 0.95rem;
+  text-align: right;
+}
+
+.im-projet-mini {
+  display: none;
+  width: 64px;
+  aspect-ratio: 9 / 16;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.im-apercu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 250px;
+  aspect-ratio: 9 / 16;
+  border-radius: 26px;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  box-shadow: 0 40px 80px -20px rgba(13, 6, 8, 0.6);
+}
+
+.im-apercu video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: none) {
+  .im-projet-mini {
+    display: block;
+  }
+  .im-projet-info,
+  .im-apercu {
+    display: none;
+  }
+}
+
+/* Curseur */
+.im-curseur {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--creme);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  translate: -50% -50%;
+  transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.im-curseur[data-actif="oui"] {
+  display: block;
+}
+
+.im-curseur[data-gros="oui"] {
+  width: 90px;
+  height: 90px;
+}
+
+.im-curseur span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #000;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.im-curseur[data-gros="oui"] span {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .im-services {
+    height: auto;
+    padding: 14vh 0;
+  }
+  .im-services-piste {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .im-carte {
+    scroll-snap-align: center;
+  }
+}

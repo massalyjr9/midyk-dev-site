@@ -1,10 +1,12 @@
 import Contexte3D from "@/composants/3d/Contexte3D";
-import HeroCarrousel from "@/composants/sections/HeroCarrousel";
-import Portant from "@/composants/sections/Portant";
-import EssayerProjet from "@/composants/sections/EssayerProjet";
-import SiteQuiTravaille from "@/composants/sections/SiteQuiTravaille";
 import TicketTarifs from "@/composants/sections/TicketTarifs";
-import Comparateur from "@/composants/ui/Comparateur";
+import FondLiquide from "@/composants/immersif/FondLiquide";
+import HeroImmersif from "@/composants/immersif/HeroImmersif";
+import BandeDefilante from "@/composants/immersif/BandeDefilante";
+import ServicesDefilants from "@/composants/immersif/ServicesDefilants";
+import TexteRevele from "@/composants/immersif/TexteRevele";
+import ProjetsSurvol from "@/composants/immersif/ProjetsSurvol";
+import Curseur from "@/composants/immersif/Curseur";
 import FormulaireDevis from "@/composants/ui/FormulaireDevis";
 import AnimationsScroll from "@/composants/ui/AnimationsScroll";
 import { services } from "@/donnees/services";
@@ -60,38 +62,39 @@ export default function Accueil() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(donneesStructurees) }} />
       <AnimationsScroll />
 
-      {/* 1. Hero : carrousel 3D des services */}
-      <HeroCarrousel />
+      <div className="immersif">
+      <FondLiquide />
+      <Curseur />
 
-      {/* 2. Services : portant et fiche produit */}
-      <Portant />
+      {/* Sombre : hero, bande, services */}
+      <HeroImmersif />
+      <BandeDefilante />
+      <ServicesDefilants />
 
-      {/* 3. Réalisations : cabine d'essayage */}
-      <EssayerProjet />
-
-      {/* 4. Avant / après */}
-      <section className="section" id="avant-apres" aria-labelledby="titre-avant-apres">
-        <div className="conteneur avant-apres">
-          <div>
-            <span className="surtitre" data-revele>
-              Avant / après
-            </span>
-            <h2 id="titre-avant-apres" data-revele>
-              Une simple photo peut devenir une publicité qui vend&nbsp;!
-            </h2>
-            <p className="chapeau" data-revele>
-              À gauche, l&apos;image fixe. À droite, la même marque en pub animée. Glisse la barre jaune, ou lance la vidéo.
-            </p>
-          </div>
-          <Comparateur imageAvant="/videos/midyk-debut.jpg" video="/videos/midyk.mp4" poster="/videos/midyk.jpg" />
+      {/* Crème : histoire Let's Go Drive, réalisations, méthode */}
+      <div className="im-clair">
+      <section className="section im-section">
+        <div className="conteneur">
+          <span className="surtitre" data-revele>
+            Un site qui travaille pour toi
+          </span>
+          <TexteRevele texte="Let's Go Drive recevait ses réservations sur WhatsApp. Aujourd'hui, les clients réservent, paient l'acompte par Wave et les dates se bloquent toutes seules. Même quand tu dors." />
         </div>
       </section>
 
-      {/* 5. Un site qui travaille pour toi */}
-      <SiteQuiTravaille />
+      <section className="section im-section" id="realisations" aria-labelledby="titre-realisations">
+        <div className="conteneur">
+          <span className="surtitre" data-revele>
+            Réalisations
+          </span>
+          <h2 id="titre-realisations" data-revele>
+            Des projets concrets.
+          </h2>
+          <ProjetsSurvol />
+        </div>
+      </section>
 
-      {/* 6. Méthode */}
-      <section className="section" id="methode" aria-labelledby="titre-methode">
+      <section className="section im-section" id="methode" aria-labelledby="titre-methode">
         <div className="conteneur">
           <span className="surtitre" data-revele>
             Méthode
@@ -110,12 +113,14 @@ export default function Accueil() {
           </ol>
         </div>
       </section>
+      </div>
 
-      {/* 7. Tarifs */}
+      {/* Sombre : tarifs sur le fond liquide */}
       <TicketTarifs />
 
-      {/* 8. Questions fréquentes */}
-      <section className="section" id="faq" aria-labelledby="titre-faq">
+      {/* Crème : questions et contact */}
+      <div className="im-clair">
+      <section className="section im-section" id="faq" aria-labelledby="titre-faq">
         <div className="conteneur">
           <span className="surtitre" data-revele>
             Questions fréquentes
@@ -134,8 +139,7 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* 9. Contact */}
-      <section className="section" id="contact" aria-labelledby="titre-contact">
+      <section className="section im-section" id="contact" aria-labelledby="titre-contact">
         <div className="conteneur">
           <div className="appel-final" data-revele>
             <span className="surtitre">Devis gratuit, réponse sous 24 h</span>
@@ -147,6 +151,8 @@ export default function Accueil() {
           </div>
         </div>
       </section>
+      </div>
+      </div>
     </Contexte3D>
   );
 }
